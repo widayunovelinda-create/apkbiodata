@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile 🌷</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:25px;
+ font-family:'Segoe UI',sans-serif;
+ background:linear-gradient(135deg,#fce4ec,#e8ddff);
+ color:#79536b;
+}
+.card{
+ max-width:600px;
+ margin:auto;
+ padding:30px;
+ background:#fff;
+ border-radius:28px;
+ box-shadow:0 10px 30px #b58cae55;
+}
+h1{text-align:center;color:#c47da2}
+.subtitle{text-align:center;color:#aa8ca3}
+.flower{text-align:center;font-size:45px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 16px;
+ border:1px solid #e8c8dc;
+ border-radius:12px;
+ background:#fffaff;
+ outline:none;
+}
+label{font-weight:600;font-size:14px}
+button{
+ border:0;
+ padding:13px 20px;
+ border-radius:20px;
+ background:#d58caf;
+ color:white;
+ cursor:pointer;
+ margin:5px;
+}
+button:hover{background:#b96f94}
+#hasil{
+ display:none;
+ background:#fff0f7;
+ border-radius:18px;
+ padding:20px;
+ margin-top:20px;
+ overflow-wrap:anywhere;
+}
+#hasil h2{text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="flower">🌷 🌸 🦋</div>
+<h1>My Biodata</h1>
+<p class="subtitle">Welcome to my little world ♡</p>
+
+<label>Nama Lengkap</label>
+<input id="nama" placeholder="Nama lengkap kamu">
+
+<label>Nama Panggilan</label>
+<input id="panggilan" placeholder="Nama panggilan">
+
+<label>Tempat Lahir</label>
+<input id="tempat" placeholder="Tempat lahir">
+
+<label>Tanggal Lahir</label>
+<input id="tanggal" type="date">
+
+<label>Sekolah</label>
+<input id="sekolah" placeholder="Nama sekolah">
+
+<label>Kelas</label>
+<input id="kelas" placeholder="Kelas kamu">
+
+<label>Hobi</label>
+<input id="hobi" placeholder="Hobi favorit">
+
+<label>Makanan Favorit</label>
+<input id="makanan" placeholder="Makanan kesukaan">
+
+<label>Warna Favorit</label>
+<input id="warna" placeholder="Warna favorit">
+
+<label>Cita-cita</label>
+<input id="cita" placeholder="Impian kamu">
+
+<label>Tentang Diriku</label>
+<textarea id="tentang" rows="4"
+placeholder="Ceritakan sedikit tentang dirimu"></textarea>
+
+<center>
+<button onclick="buat()">✨ Tampilkan Biodata</button>
+<button onclick="window.print()">🖨️ Cetak</button>
+</center>
+
+<div id="hasil">
+<h2>♡ My Profile ♡</h2>
+<div id="isi"></div>
+</div>
+</div>
+
+<script>
+function buat(){
+ const daftar=[
+ ["Nama Lengkap","nama"],
+ ["Nama Panggilan","panggilan"],
+ ["Tempat Lahir","tempat"],
+ ["Tanggal Lahir","tanggal"],
+ ["Sekolah","sekolah"],
+ ["Kelas","kelas"],
+ ["Hobi","hobi"],
+ ["Makanan Favorit","makanan"],
+ ["Warna Favorit","warna"],
+ ["Cita-cita","cita"],
+ ["Tentang Diriku","tentang"]
+ ];
+
+ let html="";
+ daftar.forEach(([label,id])=>{
+  let nilai=document.getElementById(id).value;
+  nilai=nilai.replace(/[&<>"']/g,c=>({
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#39;"
+  }[c]));
+  html+=`<p><b>${label}:</b> ${nilai||"-"}</p>`;
+ });
+
+ document.getElementById("isi").innerHTML=html;
+ document.getElementById("hasil").style.display="block";
+}
+</script>
+</body>
+</html>
